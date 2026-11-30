@@ -3,7 +3,7 @@
 * Licensed under the MIT License. See LICENSE.md in the project root for license terms.
 *--------------------------------------------------------------------------------------------*/
 
-import { ECJsonMarkdownGenerator, formatLink, formatWarningAlert, prepSearchDirs, propertyTypeNumberToString, removeExtraBlankLines, schemaItemToGroupName } from "../source/ecjson2md";
+import { ECJsonMarkdownGenerator, escapeHTML, formatLink, formatWarningAlert, prepSearchDirs, propertyTypeNumberToString, removeExtraBlankLines, schemaItemToGroupName } from "../source/ecjson2md";
 import { assert, expect } from "chai";
 import { ECJsonBadSearchPath } from "../source/Exception";
 import * as fs from "fs";
@@ -318,6 +318,385 @@ describe("ecjson2md", () => {
           assert.equal(outputLines.length, correctLines.length);
           correctLines.map((line, i) => {
             assert.equal(outputLines[i], line);
+          });
+        });
+      });
+
+      describe("escapeHTML", () => {
+        const outputFilePath = path.join(outputDir, "escapeHtmlTest.md");
+
+        beforeEach(() => {
+          if (fs.existsSync(outputFilePath))
+            fs.unlinkSync(outputFilePath);
+        });
+
+        // Delete the output file after each test
+        afterEach(() => {
+          if (fs.existsSync(outputFilePath))
+            fs.unlinkSync(outputFilePath);
+        });
+
+        it("should escape HTML tags in a schema description", () => {
+          // Arrange
+          const testSchema = Schema.fromJsonSync({
+            $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+            description: "<script>x</script> and <None>",
+            alias: "testSchema",
+            name: "testSchema",
+            version: "02.00.00",
+          }, new SchemaContext());
+
+          // Act
+          ECJsonMarkdownGenerator.writeSchema(outputFilePath, testSchema);
+
+          // Assert
+          const output = fs.readFileSync(outputFilePath).toString();
+          assert.notInclude(output, "<script>");
+          assert.notInclude(output, "</script>");
+          assert.notInclude(output, "<None>");
+
+          const outputLines = output.split("\n");
+          const correctLines = outputLiteralToArray(`
+          # testSchema [!badge text="Schema" kind="Info"]
+
+          **Alias:** testSchema
+
+          **Version:** 2.0.0
+
+          &lt;script&gt;x&lt;/script&gt; and &lt;None&gt;
+
+          `);
+
+          assert.equal(outputLines.length, correctLines.length);
+          correctLines.map((line, i) => {
+            assert.equal(outputLines[i], line);
+          });
+        });
+
+        describe("escapeHTML function", () => {
+          it("should escape all HTML special characters", () => {
+            assert.equal(escapeHTML(`& < > " '`), "&amp; &lt; &gt; &quot; &#39;");
+          });
+
+          it("should escape ampersand first so existing entities are not left intact", () => {
+            assert.equal(escapeHTML("&lt;"), "&amp;lt;");
+            assert.equal(escapeHTML("&amp;"), "&amp;amp;");
+          });
+
+          it("should pass plain text through unchanged", () => {
+            assert.equal(escapeHTML("Plain text, with punctuation. 123"), "Plain text, with punctuation. 123");
+          });
+
+          it("should return an empty string for undefined or empty input", () => {
+            assert.equal(escapeHTML(undefined), "");
+            assert.equal(escapeHTML(""), "");
+          });
+
+          it("should neutralize a script tag payload", () => {
+            assert.equal(escapeHTML("<script>alert(1)</script>"), "&lt;script&gt;alert(1)&lt;/script&gt;");
+          });
+
+          it("should neutralize an event handler payload", () => {
+            assert.equal(escapeHTML(`<img src=x onerror="alert(1)">`), "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
+          });
+        });
+
+        describe("injection through schema fields", () => {
+          const payload = `<img src=x onerror="alert(1)">`;
+          const escapedPayload = "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;";
+
+          // Asserts that the raw payload never made it to the output but the escaped form did
+          function assertEscaped(output: string, expectedCount: number = 1) {
+            assert.notInclude(output, "<img src=x", "raw payload must not be present");
+            assert.notInclude(output, "onerror=\"", "raw payload must not be present");
+            assert.equal(output.split(escapedPayload).length - 1, expectedCount, `escaped payload should appear ${expectedCount} time(s)`);
+          }
+
+          it("should escape the schema label", () => {
+            const testSchema = Schema.fromJsonSync({
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              label: payload,
+              version: "02.00.00",
+            }, new SchemaContext());
+
+            ECJsonMarkdownGenerator.writeSchema(outputFilePath, testSchema);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output);
+            assert.include(output, `# testSchema (${escapedPayload})`);
+          });
+
+          it("should escape the schema item label in the header", () => {
+            ECJsonMarkdownGenerator.writeSchemaItemHeader(outputFilePath, "ItemName", SchemaItemType.EntityClass, "testSchema", payload);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output);
+          });
+
+          it("should escape a schema item description", () => {
+            ECJsonMarkdownGenerator.writeSchemaItemDescription(outputFilePath, payload);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output);
+          });
+
+          it("should escape a schema item display label", () => {
+            ECJsonMarkdownGenerator.writeSchemaItemLabel(outputFilePath, payload);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output);
+          });
+
+          it("should escape the deprecation alert description and prevent breaking out of the alert attribute", () => {
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              version: "02.00.00",
+              items: {
+                EntityClassA: {
+                  schemaItemType: "EntityClass",
+                  customAttributes: [
+                    {
+                      Description: `" kind="danger"]${payload}[!alert text="`,
+                      className: "CoreCustomAttributes.Deprecated",
+                    },
+                  ],
+                },
+              },
+            };
+
+            const searchDirs = prepSearchDirs("./test/Assets/dir/");
+            const locator = new SchemaJsonFileLocater();
+            locator.addSchemaSearchPaths(searchDirs);
+            const context = new SchemaContext();
+            context.addLocater(locator);
+            const testSchema = Schema.fromJsonSync(schemaJson, context);
+
+            const entity = testSchema.getItemSync("EntityClassA", EntityClass);
+            ECJsonMarkdownGenerator.writeEntityClass(outputFilePath, entity, testSchema.name);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output);
+            // The injected closing quote must be escaped so the alert attribute is not terminated early
+            assert.notInclude(output, `kind="danger"`);
+            assert.include(output, `[!alert text="&quot; kind=&quot;danger&quot;]${escapedPayload}[!alert text=&quot;" kind="warning"]`);
+          });
+
+          it("should escape entity class property description and extended type", () => {
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              version: "02.00.00",
+              items: {
+                EntityClassA: {
+                  schemaItemType: "EntityClass",
+                  properties: [
+                    {
+                      description: payload,
+                      extendedTypeName: payload,
+                      name: "PropA",
+                      type: "PrimitiveProperty",
+                      typeName: "string",
+                    },
+                  ],
+                },
+              },
+            };
+
+            const testSchema = Schema.fromJsonSync(schemaJson, new SchemaContext());
+            const entity = testSchema.getItemSync("EntityClassA", EntityClass);
+            ECJsonMarkdownGenerator.writeEntityClass(outputFilePath, entity, testSchema.name);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output, 2);
+            assert.include(output, `|PropA|${escapedPayload}|string|${escapedPayload}|`);
+          });
+
+          it("should escape mixin, struct and custom attribute property description and label", () => {
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              version: "02.00.00",
+              items: {
+                EntityA: { schemaItemType: "EntityClass" },
+                MixinA: {
+                  appliesTo: "testSchema.EntityA",
+                  schemaItemType: "Mixin",
+                  properties: [{ name: "P", type: "PrimitiveProperty", typeName: "string", description: payload, label: payload }],
+                },
+                StructA: {
+                  schemaItemType: "StructClass",
+                  properties: [{ name: "P", type: "PrimitiveProperty", typeName: "string", description: payload, label: payload }],
+                },
+                CustomAttributeA: {
+                  appliesTo: "AnyProperty",
+                  schemaItemType: "CustomAttributeClass",
+                  properties: [{ name: "P", type: "PrimitiveProperty", typeName: "string", description: payload, label: payload }],
+                },
+              },
+            };
+
+            const testSchema = Schema.fromJsonSync(schemaJson, new SchemaContext());
+
+            ECJsonMarkdownGenerator.writeMixinClass(outputFilePath, testSchema.getItemSync("MixinA", Mixin), testSchema.name);
+            ECJsonMarkdownGenerator.writeStructClass(outputFilePath, testSchema.getItemSync("StructA", StructClass), testSchema.name);
+            ECJsonMarkdownGenerator.writeCustomAttributeClass(outputFilePath, testSchema.getItemSync("CustomAttributeA", CustomAttributeClass), testSchema.name);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            // 3 classes x (description + label)
+            assertEscaped(output, 6);
+            assert.equal(output.split(`|P|${escapedPayload}|${escapedPayload}|`).length - 1, 3);
+          });
+
+          it("should escape enumerator label and description, and still escape pipes", () => {
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              version: "02.00.00",
+              items: {
+                EnumA: {
+                  type: "int",
+                  isStrict: true,
+                  schemaItemType: "Enumeration",
+                  enumerators: [
+                    { name: "Zero", value: 0, label: payload, description: `${payload} | with pipe` },
+                  ],
+                },
+              },
+            };
+
+            const testSchema = Schema.fromJsonSync(schemaJson, new SchemaContext());
+            ECJsonMarkdownGenerator.writeEnumerationItem(outputFilePath, testSchema.getItemSync("EnumA", Enumeration), testSchema.name);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output, 2);
+            assert.include(output, `|${escapedPayload}|0|${escapedPayload} \\| with pipe|`);
+          });
+
+          it("should escape relationship constraint role labels", () => {
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              version: "02.00.00",
+              items: {
+                EntityClassA: { schemaItemType: "EntityClass" },
+                EntityClassB: { schemaItemType: "EntityClass" },
+                RelationshipClassA: {
+                  modifier: "none",
+                  schemaItemType: "RelationshipClass",
+                  strength: "referencing",
+                  strengthDirection: "forward",
+                  source: {
+                    constraintClasses: ["testSchema.EntityClassA"],
+                    multiplicity: "(0..*)",
+                    polymorphic: false,
+                    roleLabel: payload,
+                  },
+                  target: {
+                    constraintClasses: ["testSchema.EntityClassB"],
+                    multiplicity: "(1..1)",
+                    polymorphic: true,
+                    roleLabel: payload,
+                  },
+                },
+              },
+            };
+
+            const testSchema = Schema.fromJsonSync(schemaJson, new SchemaContext());
+            ECJsonMarkdownGenerator.writeRelationshipClass(outputFilePath, testSchema.getItemSync("RelationshipClassA", RelationshipClass), testSchema.name);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output, 2);
+            assert.equal(output.split(`**Role Label:** ${escapedPayload}`).length - 1, 2);
+          });
+
+          it("should escape unit and phenomenon definitions and format separator", () => {
+            // uomSeparator is validated to be at most one character, so use a single HTML-significant character
+            const separatorPayload = "<";
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              version: "02.00.00",
+              items: {
+                SI: { schemaItemType: "UnitSystem" },
+                LENGTH: { schemaItemType: "Phenomenon", definition: payload },
+                M: { schemaItemType: "Unit", phenomenon: "testSchema.LENGTH", unitSystem: "testSchema.SI", definition: payload, label: payload },
+                FormatA: { schemaItemType: "Format", type: "Decimal", precision: 4, uomSeparator: separatorPayload },
+              },
+            };
+
+            const testSchema = Schema.fromJsonSync(schemaJson, new SchemaContext());
+            ECJsonMarkdownGenerator.writeUnitClass(outputFilePath, testSchema.getItemSync("M", Unit), testSchema.name);
+            ECJsonMarkdownGenerator.writePhenomenonClass(outputFilePath, testSchema.getItemSync("LENGTH", Phenomenon), testSchema.name);
+            ECJsonMarkdownGenerator.writeFormatClass(outputFilePath, testSchema.getItemSync("FormatA", Format), testSchema.name);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            // unit definition + unit label + phenomenon definition
+            assertEscaped(output, 3);
+            assert.equal(output.split(`**Definition:** ${escapedPayload}`).length - 1, 2);
+            assert.notInclude(output, `**Separator:** ${separatorPayload}`);
+            assert.include(output, "**Separator:** &lt;");
+          });
+
+          it("should escape kind of quantity presentation unit override labels", async () => {
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              version: "02.00.00",
+              items: {
+                SI: { schemaItemType: "UnitSystem" },
+                CURRENT: { schemaItemType: "Phenomenon", definition: "CURRENT" },
+                A: { schemaItemType: "Unit", phenomenon: "testSchema.CURRENT", unitSystem: "testSchema.SI", definition: "A" },
+                DefaultReal: { schemaItemType: "Format", type: "Decimal", precision: 6 },
+                KindOfQuantityA: {
+                  schemaItemType: "KindOfQuantity",
+                  relativeError: 0.0,
+                  persistenceUnit: "testSchema.A",
+                  presentationUnits: [`testSchema.DefaultReal[testSchema.A|${payload}]`],
+                },
+              },
+            };
+
+            const testSchema = Schema.fromJsonSync(schemaJson, new SchemaContext());
+            await ECJsonMarkdownGenerator.writeKindOfQuantityClass(outputFilePath, testSchema.getItemSync("KindOfQuantityA", KindOfQuantity), testSchema);
+
+            const output = fs.readFileSync(outputFilePath).toString();
+            assertEscaped(output);
+            assert.include(output, `- [DefaultReal](#defaultreal) [ [A](#a)|${escapedPayload} ]`);
+          });
+
+          it("should reject schema item names containing HTML so unescaped names are safe", () => {
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "testSchema",
+              version: "02.00.00",
+              items: {
+                "<script>": { schemaItemType: "EntityClass" },
+              },
+            };
+
+            assert.throws(() => Schema.fromJsonSync(schemaJson, new SchemaContext()));
+          });
+
+          it("should reject schema names containing HTML so unescaped names are safe", () => {
+            const schemaJson = {
+              $schema: "https://dev.bentley.com/json_schemas/ec/32/ecschema",
+              alias: "testSchema",
+              name: "<script>alert(1)</script>",
+              version: "02.00.00",
+            };
+
+            assert.throws(() => Schema.fromJsonSync(schemaJson, new SchemaContext()));
           });
         });
       });
