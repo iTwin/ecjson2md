@@ -121,8 +121,8 @@ An ElevationGrid contains planar surfaces that are parallel to the local XY plan
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -163,8 +163,8 @@ A PlanarGridSurface that is parallel with its Grid’s x-y plane (always contain
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -199,8 +199,8 @@ An FreeGrid contains surfaces that do not need to follow any rules
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -234,8 +234,8 @@ a grid surface of any geometry.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -297,8 +297,8 @@ a gridcurve that is a result of 2 non-planar surfaces
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -332,8 +332,8 @@ A grid is a collection of gridsurfaces.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -367,8 +367,8 @@ a gridcurve that is a result of a planar and arc surface
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -402,8 +402,8 @@ A grid surface that is parallel to extruded arc.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -470,8 +470,8 @@ an element representing a gridcurve - typically intersection of 2 surfaces
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -534,8 +534,8 @@ a set which holds GridCurves
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -569,8 +569,8 @@ a gridcurve that is a result of 2 planar surfaces
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -604,8 +604,8 @@ A planar grid surface element.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -640,8 +640,8 @@ a gridcurve that is a result of a planar and a spline surface
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -675,8 +675,8 @@ A grid surface that is parallel to an extruded spline.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -717,8 +717,8 @@ A grid surface element.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -782,7 +782,7 @@ an element which groups all PlanCartesianGridSurface in the Y direction
 
 [!IndentStart]
 
-And OrthogonalGrid has all of its' surfaces orthogonal in either X or Y direction
+And OrthogonalGrid has all of its&#39; surfaces orthogonal in either X or Y direction
 
 **Base Class:** [Grids:PlanGrid](#plangrid)
 
@@ -817,8 +817,8 @@ And OrthogonalGrid has all of its' surfaces orthogonal in either X or Y directio
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |DefaultStartElevation||double||
@@ -862,8 +862,8 @@ A planar plan grid surface that is perpendicular to the grid’s x-axis or y-axi
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -908,8 +908,8 @@ An PlanGridArcSurface that is centered on the Grid’s origin.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -953,8 +953,8 @@ a grid whose surfaces are curves parallel to the local x-y plane extruded along 
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -988,8 +988,8 @@ An arc plangrid surface element.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -1026,8 +1026,8 @@ A planar plangrid surface element.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -1064,8 +1064,8 @@ A spline plangrid surface element.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -1110,8 +1110,8 @@ A PlanGridPlanarSurface whose infinite plane contains the PlanGrid’s origin.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -1186,8 +1186,8 @@ A RadialGrid consists either of arcsurfaces in radial axis or planarsurfaces in 
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |DefaultStartElevation||double||
@@ -1229,8 +1229,8 @@ An extruded arc gridsurface element.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -1267,8 +1267,8 @@ A SketchGrid contains surfaces whose positions are not constrained (other than b
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |DefaultStartElevation||double||
@@ -1310,8 +1310,8 @@ An extruded line gridsurface element.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||
@@ -1354,8 +1354,8 @@ An extruded spline gridsurface element.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 |Axis|Axis this gridSurface belong to|[navigation](./grids.ecschema.md#gridaxiscontainsgridsurfaces)||

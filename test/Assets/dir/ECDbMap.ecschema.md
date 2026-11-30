@@ -10,7 +10,7 @@ Warning: This file was automatically generated via ecjson2md. Do not edit this f
 
 **Version:** 2.0.0
 
-Custom attributes that customize ECDb's ECSchema to database mapping.
+Custom attributes that customize ECDb&#39;s ECSchema to database mapping.
 
 ## Table of contents
 - [Struct Classes](#struct-classes)
@@ -53,8 +53,8 @@ Specify a database index for an ECClass.
 |    Name    | Description |    Label    |  Category  |    Read Only     |    Priority    |
 |:-----------|:------------|:------------|:-----------|:-----------------|:---------------|
 |MapStrategy|Defines how the ECClass is mapped to table(s). Values: OwnTable (default), TablePerHierarchy, ExistingTable, NotMapped|||false|0|
-|TableName|If MapStrategy is 'ExistingTable' provide the table name here. Must not be set in all other cases.|||false|0|
-|ECInstanceIdColumn|Optionally specify the name of custom 'primary key' column which must be of type Int64.|||false|0|
+|TableName|If MapStrategy is &#39;ExistingTable&#39; provide the table name here. Must not be set in all other cases.|||false|0|
+|ECInstanceIdColumn|Optionally specify the name of custom &#39;primary key&#39; column which must be of type Int64.|||false|0|
 
 [!IndentEnd]
 ### **DbIndexList** *Sealed* [!badge text="CustomAttributeClass" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=CustomAttributeClass&id=ECDbMap.DbIndexList)

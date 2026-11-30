@@ -36,6 +36,32 @@ export function removeExtraBlankLines(inputFilePath: string, outputFilePath: str
 }
 
 /**
+ * Escapes characters that have special meaning in HTML.
+ * @param text Text to escape. `undefined` or empty input returns an empty string.
+ */
+export function escapeHTML(text: string | undefined): string {
+  if (!text)
+    return "";
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
+ * Escapes characters that would break a markdown table cell. Backslashes are escaped first so that
+ * an input such as `a\|b` cannot neutralize the escaping of the pipe that follows it.
+ * @param text Text to place inside a markdown table cell
+ */
+export function escapeTableCell(text: string): string {
+  return text
+    .replace(/\\/g, "\\\\")
+    .replace(/\|/g, "\\|");
+}
+
+/**
  * Returns the name of the type that corresponds to the property number.
  * @param {number} propertyTypeNumber property._type
  * @returns String of the name of the property type
@@ -256,7 +282,7 @@ export class ECJsonMarkdownGenerator {
 
     // Write the label
     if (schema.label !== undefined)
-      fs.appendFileSync(outputMDFile, ` (${schema.label})`);
+      fs.appendFileSync(outputMDFile, ` (${escapeHTML(schema.label)})`);
 
     // Write the Schema badge
     fs.appendFileSync(outputMDFile, ` ${formatBadge("Schema", "Info")}\n\n`);
@@ -271,7 +297,7 @@ export class ECJsonMarkdownGenerator {
 
     // Write the description of the schema as a <p>
     if (schema.description !== undefined)
-      fs.appendFileSync(outputMDFile, `${schema.description}\n\n`);
+      fs.appendFileSync(outputMDFile, `${escapeHTML(schema.description)}\n\n`);
   }
 
   /**
@@ -418,7 +444,7 @@ export class ECJsonMarkdownGenerator {
     fs.appendFileSync(outputFilePath, `### **${name}**`);
 
     if (label !== undefined)
-      fs.appendFileSync(outputFilePath, ` (${label})`);
+      fs.appendFileSync(outputFilePath, ` (${escapeHTML(label)})`);
 
     if (modifier !== undefined) {
       const modifierString = classModifierToString(modifier);
@@ -437,7 +463,7 @@ export class ECJsonMarkdownGenerator {
         this.linkIModelSchemaEditorInfo(schemaName, name, type, outputFilePath);
         addSchemaEditorInfo = false;
         if (customAttribute.Description)
-          fs.appendFileSync(outputFilePath, `\n\n${formatWarningAlert(customAttribute.Description)}`);
+          fs.appendFileSync(outputFilePath, `\n\n${formatWarningAlert(escapeHTML(customAttribute.Description))}`);
       }
     }
 
@@ -457,7 +483,7 @@ export class ECJsonMarkdownGenerator {
       return;
     }
 
-    fs.appendFileSync(outputFilePath, `${description}\n\n`);
+    fs.appendFileSync(outputFilePath, `${escapeHTML(description)}\n\n`);
   }
 
   /**
@@ -469,7 +495,7 @@ export class ECJsonMarkdownGenerator {
     if (label === undefined)
       return;
 
-    fs.appendFileSync(outputFilePath, `**Display Label:** ${label}\n\n`);
+    fs.appendFileSync(outputFilePath, `**Display Label:** ${escapeHTML(label)}\n\n`);
   }
 
   /**
@@ -539,7 +565,7 @@ export class ECJsonMarkdownGenerator {
     if (property.isEnumeration() || property.isPrimitive())
       extendedType = helper(property.extendedTypeName);
 
-    fs.appendFileSync(outputFilePath, `|${name}|${description}|${type}|${extendedType}|\n`);
+    fs.appendFileSync(outputFilePath, `|${name}|${escapeHTML(description)}|${type}|${escapeHTML(extendedType)}|\n`);
   }
 
   private static writeEntityClassPropertiesTable(outputFilePath: string, entityClass: EntityClass): void {
@@ -657,7 +683,7 @@ export class ECJsonMarkdownGenerator {
               for (const pfUnit of pFormat.units) {
                 const loadedUnit = await pfUnit[0];
                 const unitLink = formatLink((loadedUnit.schema.name !== schema.name ? createSchemaLink(loadedUnit.schema.name) : "") + "#" + loadedUnit.name.toLowerCase(), loadedUnit.name);
-                unitOverrides += `[ ${unitLink + (undefined === pfUnit[1] ? "" : "|" + pfUnit[1])} ]`;
+                unitOverrides += `[ ${unitLink + (undefined === pfUnit[1] ? "" : "|" + escapeHTML(pfUnit[1]))} ]`;
               }
 
             fs.appendFileSync(outputFilePath, `- ${formatLink(formatClassLink, formatClassName)}${formatAdditional}${unitOverrides}\n`);
@@ -702,7 +728,7 @@ export class ECJsonMarkdownGenerator {
 
     // Write the constraint information
     fs.appendFileSync(outputFilePath, `**Is Polymorphic:** ${constraint.polymorphic}\n\n`);
-    fs.appendFileSync(outputFilePath, `**Role Label:** ${constraint.roleLabel}\n\n`);
+    fs.appendFileSync(outputFilePath, `**Role Label:** ${escapeHTML(constraint.roleLabel)}\n\n`);
     fs.appendFileSync(outputFilePath, `**Multiplicity:** ${String(constraint.multiplicity)}\n\n`);
     fs.appendFileSync(outputFilePath, "#### Constraint Classes:\n");
 
@@ -799,9 +825,9 @@ export class ECJsonMarkdownGenerator {
       "|:------------|:------------|:------------------|\n");
 
     for (const enumerator of enumerators) {
-      const label = helper(enumerator.label).replace(/\|/g, "\\|");
+      const label = escapeTableCell(escapeHTML(helper(enumerator.label)));
       const value = enumerator.value;
-      const description = helper(enumerator.description).replace(/\|/g, "\\|");
+      const description = escapeTableCell(escapeHTML(helper(enumerator.description)));
 
       // Write the table row
       fs.appendFileSync(outputFilePath, `|${label}|${value}|${description}|\n`);
@@ -915,7 +941,7 @@ export class ECJsonMarkdownGenerator {
         const priority = property.priority;
         const description = helper(property.description);
 
-        fs.appendFileSync(outputFilePath, `|${name}|${description}|${label}|${String(category)}|${isReadOnly}|${priority}|\n`);
+        fs.appendFileSync(outputFilePath, `|${name}|${escapeHTML(description)}|${escapeHTML(label)}|${String(category)}|${isReadOnly}|${priority}|\n`);
       }
       fs.appendFileSync(outputFilePath, "\n");
     }
@@ -1044,7 +1070,7 @@ export class ECJsonMarkdownGenerator {
         const isReadOnly = property.isReadOnly;
         const priority = property.priority;
         const description = helper(property.description);
-        fs.appendFileSync(outputFilePath, `|${name}|${description}|${label}|${String(category)}|${isReadOnly}|${priority}|\n`);
+        fs.appendFileSync(outputFilePath, `|${name}|${escapeHTML(description)}|${escapeHTML(label)}|${String(category)}|${isReadOnly}|${priority}|\n`);
       }
     }
     fs.appendFileSync(outputFilePath, "\n");
@@ -1116,7 +1142,7 @@ export class ECJsonMarkdownGenerator {
       const priority = property.priority;
       const description = helper(property.description);
 
-      fs.appendFileSync(outputFilePath, `|${name}|${description}|${label}|${String(category)}|${isReadOnly}|${priority}|\n`);
+      fs.appendFileSync(outputFilePath, `|${name}|${escapeHTML(description)}|${escapeHTML(label)}|${String(category)}|${isReadOnly}|${priority}|\n`);
     }
     fs.appendFileSync(outputFilePath, "\n");
 
@@ -1250,7 +1276,7 @@ export class ECJsonMarkdownGenerator {
     } else if (formatClass.uomSeparator === " ") {
       fs.appendFileSync(outputFilePath, "**Separator:** <code> </code> (Space)\n\n");
     } else {
-      fs.appendFileSync(outputFilePath, `**Separator:** ${formatClass.uomSeparator}\n\n`);
+      fs.appendFileSync(outputFilePath, `**Separator:** ${escapeHTML(formatClass.uomSeparator)}\n\n`);
     }
 
     // Finish Indenation
@@ -1321,7 +1347,7 @@ export class ECJsonMarkdownGenerator {
     this.writeSchemaItemDescription(outputFilePath, unitClass.description);
 
     // Write the definition
-    fs.appendFileSync(outputFilePath, `**Definition:** ${unitClass.definition}\n\n`);
+    fs.appendFileSync(outputFilePath, `**Definition:** ${escapeHTML(unitClass.definition)}\n\n`);
 
     // Write the phenomenon name
     if (unitClass.phenomenon !== undefined)
@@ -1385,7 +1411,7 @@ export class ECJsonMarkdownGenerator {
     this.writeSchemaItemDescription(outputFilePath, undefined);
 
     // Write the definition
-    fs.appendFileSync(outputFilePath, `**Definition:** ${phenomenonClass.definition}\n\n`);
+    fs.appendFileSync(outputFilePath, `**Definition:** ${escapeHTML(phenomenonClass.definition)}\n\n`);
 
     // Finish Indentation
     this.indentStop(outputFilePath);
