@@ -89,8 +89,8 @@ Optional additional meta data for ECProperties of type DateTime.
 
 |    Name    | Description |    Label    |  Category  |    Read Only     |    Priority    |
 |:-----------|:------------|:------------|:-----------|:-----------------|:---------------|
-|DateTimeKind|Either Utc, Local or Unspecified. Default: Unspecified. When specifying a DateTimeKind, it is usually not necessary to specify a DateTimeComponent because a DateTimeKind implies the DateTimeComponent 'DateTime'.|||false|0|
-|DateTimeComponent|Either DateTime or Date. Default: DateTime. Specifying 'Date' usually implies that a DateTimeKind is irrelevant, because dates (without time) don't need any timezone information.|||false|0|
+|DateTimeKind|Either Utc, Local or Unspecified. Default: Unspecified. When specifying a DateTimeKind, it is usually not necessary to specify a DateTimeComponent because a DateTimeKind implies the DateTimeComponent &#39;DateTime&#39;.|||false|0|
+|DateTimeComponent|Either DateTime or Date. Default: DateTime. Specifying &#39;Date&#39; usually implies that a DateTimeKind is irrelevant, because dates (without time) don&#39;t need any timezone information.|||false|0|
 
 [!IndentEnd]
 ### **Deprecated** *Sealed* [!badge text="CustomAttributeClass" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=CustomAttributeClass&id=CoreCustomAttributes.Deprecated)
@@ -127,7 +127,7 @@ Identifies a class which is designed to be hidden from teh user interface.  Hide
 
 |    Name    | Description |    Label    |  Category  |    Read Only     |    Priority    |
 |:-----------|:------------|:------------|:-----------|:-----------------|:---------------|
-|Show|If set to true show the hidden class.  Defaults to False.  Allows a derived class to be shown even though it's base class is hidden|||false|0|
+|Show|If set to true show the hidden class.  Defaults to False.  Allows a derived class to be shown even though it&#39;s base class is hidden|||false|0|
 
 [!IndentEnd]
 ### **HiddenProperty** *Sealed* [!badge text="CustomAttributeClass" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=CustomAttributeClass&id=CoreCustomAttributes.HiddenProperty)
@@ -169,7 +169,7 @@ Applied to abstract ECEntityClasses which serve as secondary base classes for no
 
 |    Name    | Description |    Label    |  Category  |    Read Only     |    Priority    |
 |:-----------|:------------|:------------|:-----------|:-----------------|:---------------|
-|AppliesToEntityClass|This mixin may only be applied to entity classes which derive from this class.  Class Name should be fully specified as 'alias:ClassName'|||false|0|
+|AppliesToEntityClass|This mixin may only be applied to entity classes which derive from this class.  Class Name should be fully specified as &#39;alias:ClassName&#39;|||false|0|
 
 [!IndentEnd]
 ### **Localizable** (Localizable) *Sealed* [!badge text="CustomAttributeClass" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=CustomAttributeClass&id=CoreCustomAttributes.Localizable)
@@ -185,14 +185,14 @@ Applied to a property to indicate that custom attributes using this property can
 
 [!IndentStart]
 
-Makes a class 'sealed' outside of the schema containing the class
+Makes a class &#39;sealed&#39; outside of the schema containing the class
 
 **Applies to:** AnyClass
 #### Properties
 
 |    Name    | Description |    Label    |  Category  |    Read Only     |    Priority    |
 |:-----------|:------------|:------------|:-----------|:-----------------|:---------------|
-|Exceptions|Optionally allows specific classes in other schemas to subclass this class.  Use format '[SchemaName]:[ClassName]', e.g. 'Fruit:Banana'|||false|0|
+|Exceptions|Optionally allows specific classes in other schemas to subclass this class.  Use format &#39;[SchemaName]:[ClassName]&#39;, e.g. &#39;Fruit:Banana&#39;|||false|0|
 
 [!IndentEnd]
 ### **PartialSchema** (Partial Schema) *Sealed* [!badge text="CustomAttributeClass" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=CustomAttributeClass&id=CoreCustomAttributes.PartialSchema)
@@ -229,7 +229,7 @@ Identifies a schema as a supplemental schema and stores extra metadata necessary
 |:-----------|:------------|:------------|:-----------|:-----------------|:---------------|
 |PrimarySchemaReference|References the primary schema this supplemental should be applied to|Primary Schema Reference||false|0|
 |Precedence|Positive integer defining the precedence of this supplemental schema. Higher precedences override lower precences.  The primary schema is considered to have a precedence between 199 and 200.|||false|0|
-|Purpose|A string representing the function of this supplemental schema.  Standard name formatting for a supplemental schema is <PrimarySchemaName>_Supplemental_<Purpose>|||false|0|
+|Purpose|A string representing the function of this supplemental schema.  Standard name formatting for a supplemental schema is &lt;PrimarySchemaName&gt;_Supplemental_&lt;Purpose&gt;|||false|0|
 
 [!IndentEnd]
 ## Enumerations

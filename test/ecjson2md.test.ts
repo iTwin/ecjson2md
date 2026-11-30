@@ -3,7 +3,7 @@
 * Licensed under the MIT License. See LICENSE.md in the project root for license terms.
 *--------------------------------------------------------------------------------------------*/
 
-import { ECJsonMarkdownGenerator, escapeHTML, formatLink, formatWarningAlert, prepSearchDirs, propertyTypeNumberToString, removeExtraBlankLines, schemaItemToGroupName } from "../source/ecjson2md";
+import { ECJsonMarkdownGenerator, escapeHTML, escapeTableCell, formatLink, formatWarningAlert, prepSearchDirs, propertyTypeNumberToString, removeExtraBlankLines, schemaItemToGroupName } from "../source/ecjson2md";
 import { assert, expect } from "chai";
 import { ECJsonBadSearchPath } from "../source/Exception";
 import * as fs from "fs";
@@ -401,6 +401,25 @@ describe("ecjson2md", () => {
           });
         });
 
+        describe("escapeTableCell function", () => {
+          it("should escape pipes", () => {
+            assert.equal(escapeTableCell("a|b"), "a\\|b");
+          });
+
+          it("should escape backslashes", () => {
+            assert.equal(escapeTableCell("a\\b"), "a\\\\b");
+          });
+
+          it("should not let a preceding backslash neutralize the pipe escape", () => {
+            // Input `a\|b` must become `a\\\|b` so the pipe remains escaped
+            assert.equal(escapeTableCell("a\\|b"), "a\\\\\\|b");
+          });
+
+          it("should pass plain text through unchanged", () => {
+            assert.equal(escapeTableCell("plain text"), "plain text");
+          });
+        });
+
         describe("injection through schema fields", () => {
           const payload = `<img src=x onerror="alert(1)">`;
           const escapedPayload = "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;";
@@ -565,7 +584,7 @@ describe("ecjson2md", () => {
                   isStrict: true,
                   schemaItemType: "Enumeration",
                   enumerators: [
-                    { name: "Zero", value: 0, label: payload, description: `${payload} | with pipe` },
+                    { name: "Zero", value: 0, label: payload, description: `${payload} | with pipe \\| and backslash-pipe` },
                   ],
                 },
               },
@@ -576,7 +595,7 @@ describe("ecjson2md", () => {
 
             const output = fs.readFileSync(outputFilePath).toString();
             assertEscaped(output, 2);
-            assert.include(output, `|${escapedPayload}|0|${escapedPayload} \\| with pipe|`);
+            assert.include(output, `|${escapedPayload}|0|${escapedPayload} \\| with pipe \\\\\\| and backslash-pipe|`);
           });
 
           it("should escape relationship constraint role labels", () => {
@@ -2587,7 +2606,7 @@ describe("ecjson2md", () => {
           |    Label    |    Value    |    Description    |
           |:------------|:------------|:------------------|
           ||0|Short Description|
-          ||1|Description with \"commas\" |
+          ||1|Description with &quot;commas&quot; |
           ||2||
           ||3|Multi line description: Text, Text, Text, Text, Text, Text, Text, Text, Text, Text, Text, Text, Text, Text, Text, Text, Text|
   

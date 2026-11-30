@@ -217,8 +217,8 @@ bis:AnnotationElement2d is a bis:GraphicalElement2d used to annotate drawings an
 |Category|The bis:DrawingCategory used to categorize this bis:GeometricElement2d instance.|[navigation](./biscore.ecschema.md#geometricelement2disincategory)||
 |Origin|The placement origin of this bis:Element.|point2d||
 |Rotation|The placement rotation (in degrees) of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point2d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement2dhastypedefinition)||
 </details>
@@ -656,7 +656,7 @@ The singleton container for repository-specific bis:DefinitionElement instances.
 
 [!IndentStart]
 
-A bis:DisplayStyle defines the 'styling' parameters for rendering the contents of a view. It determines how graphics are rendered, not which elements are rendered. A bis:DisplayStyle can be shared by many Views.
+A bis:DisplayStyle defines the &#39;styling&#39; parameters for rendering the contents of a view. It determines how graphics are rendered, not which elements are rendered. A bis:DisplayStyle can be shared by many Views.
 
 **Base Class:** [BisCore:DefinitionElement](#definitionelement)
 
@@ -682,7 +682,7 @@ A bis:DisplayStyle defines the 'styling' parameters for rendering the contents o
 
 [!IndentStart]
 
-A bis:DisplayStyle2d defines the 'styling' parameters for rendering the contents of a 2D View.
+A bis:DisplayStyle2d defines the &#39;styling&#39; parameters for rendering the contents of a 2D View.
 
 **Base Class:** [BisCore:DisplayStyle](#displaystyle)
 
@@ -708,7 +708,7 @@ A bis:DisplayStyle2d defines the 'styling' parameters for rendering the contents
 
 [!IndentStart]
 
-A bis:DisplayStyle3d defines the 'styling' parameters for rendering the contents of a 3D View.
+A bis:DisplayStyle3d defines the &#39;styling&#39; parameters for rendering the contents of a 3D View.
 
 **Base Class:** [BisCore:DisplayStyle](#displaystyle)
 
@@ -907,8 +907,8 @@ bis:DrawingGraphic is a bis:GraphicalElement2d used to persist graphics for use 
 |Category|The bis:DrawingCategory used to categorize this bis:GeometricElement2d instance.|[navigation](./biscore.ecschema.md#geometricelement2disincategory)||
 |Origin|The placement origin of this bis:Element.|point2d||
 |Rotation|The placement rotation (in degrees) of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point2d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement2dhastypedefinition)||
 </details>
@@ -1113,8 +1113,8 @@ A bis:ElementMultiAspect that stores syncrhonization information for a bis:Eleme
 |Scope|The context in which the combination of (Kind, Identifier) identifies the object uniquely within the source repository. Scope is the Id of a bis:Element in the iModel (not the source) that corresponds to the scope or container in the source that owns, contains, or qualifies the identity of the source object.|[navigation](./biscore.ecschema.md#elementscopesexternalsourceidentifier)||
 |Identifier|The identifier of the object in the source repository|string||
 |Kind|The kind of object within the source repository|string||
-|Version|An optional value that is typically a version number or a psuedo version number like last modified time. It will be used by the synchronization process to detect that a source object is unchanged so that computing a cryptographic hash can be avoided. If present, this value must be guaranteed to change when any of the source object's content changes.|string||
-|Checksum|The cryptographic hash (any algorithm) of the source object's content. It must be guaranteed to change when the source object's content changes.|string||
+|Version|An optional value that is typically a version number or a psuedo version number like last modified time. It will be used by the synchronization process to detect that a source object is unchanged so that computing a cryptographic hash can be avoided. If present, this value must be guaranteed to change when any of the source object&#39;s content changes.|string||
+|Checksum|The cryptographic hash (any algorithm) of the source object&#39;s content. It must be guaranteed to change when the source object&#39;s content changes.|string||
 |JsonProperties|A place where additional JSON properties can be stored. For example, provenance information or properties relating to the synchronization process.|string|Json|
 
 <details>
@@ -1166,8 +1166,8 @@ bis:GeometricElement2d is an abstract base class used to model information entit
 |Category|The bis:DrawingCategory used to categorize this bis:GeometricElement2d instance.|[navigation](./biscore.ecschema.md#geometricelement2disincategory)||
 |Origin|The placement origin of this bis:Element.|point2d||
 |Rotation|The placement rotation (in degrees) of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point2d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement2dhastypedefinition)||
 
@@ -1206,8 +1206,8 @@ bis:GeometricElement3d is an abstract base class used to model real world entiti
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 
@@ -1356,8 +1356,8 @@ bis:GraphicalElement2d is an abstract base class for 2D geometric elements that 
 |Category|The bis:DrawingCategory used to categorize this bis:GeometricElement2d instance.|[navigation](./biscore.ecschema.md#geometricelement2disincategory)||
 |Origin|The placement origin of this bis:Element.|point2d||
 |Rotation|The placement rotation (in degrees) of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point2d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement2dhastypedefinition)||
 </details>
@@ -1391,8 +1391,8 @@ A bis:GrapicalElement3d element conveys information within 3D graphical presenta
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -1424,7 +1424,7 @@ A container for persisting bis:GraphicalElement2d instances.
 
 [!IndentStart]
 
-Defines a shared set of properties (the 'type') that can be associated with a bis:GraphicalElement2d instance.
+Defines a shared set of properties (the &#39;type&#39;) that can be associated with a bis:GraphicalElement2d instance.
 
 **Base Class:** [BisCore:TypeDefinitionElement](#typedefinitionelement)
 
@@ -1754,8 +1754,8 @@ The spatial location of a light source
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -1948,7 +1948,7 @@ A spatial view that always shows a parallel projection.
 
 [!IndentStart]
 
-A bis:PhysicalElement is spatially located, has mass, and can be 'touched'.
+A bis:PhysicalElement is spatially located, has mass, and can be &#39;touched&#39;.
 
 **Base Class:** [BisCore:SpatialElement](#spatialelement)
 
@@ -1972,8 +1972,8 @@ A bis:PhysicalElement is spatially located, has mass, and can be 'touched'.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -2082,8 +2082,8 @@ DEPRECATED: A Physical Portion represents an arbitrary portion of a larger Physi
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -2093,7 +2093,7 @@ DEPRECATED: A Physical Portion represents an arbitrary portion of a larger Physi
 
 [!IndentStart]
 
-Defines a shared set of properties (the 'type') that can be associated with a bis:PhysicalElement. A bis:PhysicalType has a strong correlation with something that can be ordered from a catalog since all instances share a common set of properties.
+Defines a shared set of properties (the &#39;type&#39;) that can be associated with a bis:PhysicalElement. A bis:PhysicalType has a strong correlation with something that can be ordered from a catalog since all instances share a common set of properties.
 
 **Base Class:** [BisCore:TypeDefinitionElement](#typedefinitionelement)
 
@@ -2385,8 +2385,8 @@ A bis:Sheet is a bis:Document of a 2D sheet.
 |Category|The bis:DrawingCategory used to categorize this bis:GeometricElement2d instance.|[navigation](./biscore.ecschema.md#geometricelement2disincategory)||
 |Origin|The placement origin of this bis:Element.|point2d||
 |Rotation|The placement rotation (in degrees) of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point2d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement2dhastypedefinition)||
 </details>
@@ -2564,8 +2564,8 @@ A bis:SpatialElement is a bis:GeometricElement3d that occupies real world space.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -2593,7 +2593,7 @@ The Spatial Index contains information used to optimize spatial queries. Like ot
 
 [!IndentStart]
 
-A bis:SpatialLocationElement identifies a 'tracked' real world location but has no mass and cannot be 'touched'.
+A bis:SpatialLocationElement identifies a &#39;tracked&#39; real world location but has no mass and cannot be &#39;touched&#39;.
 
 **Base Class:** [BisCore:SpatialElement](#spatialelement)
 
@@ -2617,8 +2617,8 @@ A bis:SpatialLocationElement identifies a 'tracked' real world location but has 
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -2701,8 +2701,8 @@ DEPRECATED: A Spatial Location Portion represents an arbitrary portion of a larg
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -2712,7 +2712,7 @@ DEPRECATED: A Spatial Location Portion represents an arbitrary portion of a larg
 
 [!IndentStart]
 
-Defines a shared set of properties (the 'type') that can be associated with a bis:SpatialLocationElement instance.
+Defines a shared set of properties (the &#39;type&#39;) that can be associated with a bis:SpatialLocationElement instance.
 
 **Base Class:** [BisCore:TypeDefinitionElement](#typedefinitionelement)
 
@@ -3010,8 +3010,8 @@ A bis:ViewDefinition3d used to display a 3D template model.
 |Category|The bis:DrawingCategory used to categorize this bis:GeometricElement2d instance.|[navigation](./biscore.ecschema.md#geometricelement2disincategory)||
 |Origin|The placement origin of this bis:Element.|point2d||
 |Rotation|The placement rotation (in degrees) of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point2d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement2dhastypedefinition)||
 </details>
@@ -3043,8 +3043,8 @@ A bis:ViewDefinition3d used to display a 3D template model.
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -3145,7 +3145,7 @@ A bis:Texture represents a named texture used for rendering purposes. The textur
 
 [!IndentStart]
 
-Defines a shared set of properties (the 'type') that can be associated with a bis:Element.
+Defines a shared set of properties (the &#39;type&#39;) that can be associated with a bis:Element.
 
 **Base Class:** [BisCore:DefinitionElement](#definitionelement)
 
@@ -3234,8 +3234,8 @@ A bis:UrlLink is a bis:LinkElement that specifies a URL link.
 |Category|The bis:DrawingCategory used to categorize this bis:GeometricElement2d instance.|[navigation](./biscore.ecschema.md#geometricelement2disincategory)||
 |Origin|The placement origin of this bis:Element.|point2d||
 |Rotation|The placement rotation (in degrees) of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point2d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point2d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement2dhastypedefinition)||
 </details>
@@ -3384,8 +3384,8 @@ A bis:VolumeElement is a bis:SpatialLocationElement that is restricted to defini
 |Yaw|The Yaw angle (in degrees) of the orientation of this bis:Element.|double||
 |Pitch|The Pitch angle (in degrees) of the orientation of this bis:Element.|double||
 |Roll|The Roll angle (in degrees) of the orientation of this bis:Element.|double||
-|BBoxLow|The 'low' point of the element-aligned bounding box of this bis:Element.|point3d||
-|BBoxHigh|The 'high' point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxLow|The &#39;low&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
+|BBoxHigh|The &#39;high&#39; point of the element-aligned bounding box of this bis:Element.|point3d||
 |GeometryStream|Binary stream used to persist the geometry of this bis:Element.|binary|GeometryStream|
 |TypeDefinition||[navigation](./biscore.ecschema.md#geometricelement3dhastypedefinition)||
 </details>
@@ -3436,7 +3436,7 @@ An interface that indicates that a bis:Element can be broken down or described b
 
 [!IndentStart]
 
-Applied to an element's property to indicate that select, update, and insert of the property's value are handled automatically by the platform.
+Applied to an element&#39;s property to indicate that select, update, and insert of the property&#39;s value are handled automatically by the platform.
 
 **Applies to:** AnyProperty
 #### Properties
@@ -3464,7 +3464,7 @@ Applied to an ECClass to indicate that a C++ subclass of DgnDomain::Handler will
 
 [!IndentStart]
 
-Applied to an element's property to indicate that the property's value is handled specially by a C++ class.
+Applied to an element&#39;s property to indicate that the property&#39;s value is handled specially by a C++ class.
 
 **Applies to:** AnyProperty
 #### Properties

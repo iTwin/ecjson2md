@@ -685,7 +685,7 @@ Exact, http://www.nist.gov/pml/wmd/pubs/upload/hb44-15-web-final.pdf, Appendix C
 **Denominator:** 180
 
 [!IndentEnd]
-### **ARC_MINUTE** (') [!badge text="Unit" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=Unit&id=Units.ARC_MINUTE)
+### **ARC_MINUTE** (&#39;) [!badge text="Unit" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=Unit&id=Units.ARC_MINUTE)
 
 [!IndentStart]
 
@@ -713,7 +713,7 @@ Exact, http://www.nist.gov/pml/wmd/pubs/upload/hb44-15-web-final.pdf, Appendix C
 **Unit System:** METRIC
 
 [!IndentEnd]
-### **ARC_SECOND** ('') [!badge text="Unit" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=Unit&id=Units.ARC_SECOND)
+### **ARC_SECOND** (&#39;&#39;) [!badge text="Unit" kind="info"] [<img src=".././media/imodel-schema-editor-icon.png">](https://imodelschemaeditor.bentley.com/?stage=browse&elementtype=Unit&id=Units.ARC_SECOND)
 
 [!IndentStart]
 

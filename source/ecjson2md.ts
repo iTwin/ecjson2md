@@ -51,6 +51,17 @@ export function escapeHTML(text: string | undefined): string {
 }
 
 /**
+ * Escapes characters that would break a markdown table cell. Backslashes are escaped first so that
+ * an input such as `a\|b` cannot neutralize the escaping of the pipe that follows it.
+ * @param text Text to place inside a markdown table cell
+ */
+export function escapeTableCell(text: string): string {
+  return text
+    .replace(/\\/g, "\\\\")
+    .replace(/\|/g, "\\|");
+}
+
+/**
  * Returns the name of the type that corresponds to the property number.
  * @param {number} propertyTypeNumber property._type
  * @returns String of the name of the property type
@@ -814,9 +825,9 @@ export class ECJsonMarkdownGenerator {
       "|:------------|:------------|:------------------|\n");
 
     for (const enumerator of enumerators) {
-      const label = escapeHTML(helper(enumerator.label)).replace(/\|/g, "\\|");
+      const label = escapeTableCell(escapeHTML(helper(enumerator.label)));
       const value = enumerator.value;
-      const description = escapeHTML(helper(enumerator.description)).replace(/\|/g, "\\|");
+      const description = escapeTableCell(escapeHTML(helper(enumerator.description)));
 
       // Write the table row
       fs.appendFileSync(outputFilePath, `|${label}|${value}|${description}|\n`);
